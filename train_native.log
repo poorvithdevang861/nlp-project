@@ -1,0 +1,224 @@
+===========================================================================
+NATIVE ODIA TRAINING PROTOCOL - GROUP 3 (NATURAL LANGUAGE INFERENCE)
+===========================================================================
+
+[1] Loading Native Odia training data from: /home/rushikesh/NLP/fine_tune_with_native_odia_data/train/03_nli_groups_3_9_updated (1).jsonl
+Total training samples: 870
+Full Training Set Label Distribution:
+  - entailment: 290 (33.33%)
+  - contradiction: 290 (33.33%)
+  - neutral: 290 (33.33%)
+
+[2] Stratified Train/Validation Split:
+Training split count:   696
+  - entailment: 232 (33.33%)
+  - neutral: 232 (33.33%)
+  - contradiction: 232 (33.33%)
+Validation split count: 174
+  - entailment: 58 (33.33%)
+  - neutral: 58 (33.33%)
+  - contradiction: 58 (33.33%)
+
+[3] Loading fresh pre-trained model and tokenizer: ai4bharat/IndicBERTv2-MLM-only
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 40130.13it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Tokenizing datasets...
+Map:   0%|          | 0/696 [00:00<?, ? examples/s]Map: 100%|██████████| 696/696 [00:00<00:00, 16020.30 examples/s]
+Map:   0%|          | 0/174 [00:00<?, ? examples/s]Map: 100%|██████████| 174/174 [00:00<00:00, 13655.33 examples/s]
+
+[4] Training Settings:
+  - Model: ai4bharat/IndicBERTv2-MLM-only
+  - Group Number: Group 3
+  - Task: Natural Language Inference (NLI)
+  - Learning Rate: 3e-05
+  - Train Batch Size: 16
+  - Eval Batch Size: 32
+  - Number of Epochs: 8
+  - Weight Decay: 0.01
+  - Warmup Steps: 35
+  - Metric for Model Selection: Macro F1 on Validation Split
+
+[5] Commencing Fine-tuning...
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 3}.
+  0%|          | 0/352 [00:00<?, ?it/s]  0%|          | 1/352 [00:00<02:24,  2.43it/s]  1%|          | 4/352 [00:00<00:41,  8.34it/s]  2%|▏         | 6/352 [00:00<00:32, 10.65it/s]  2%|▏         | 8/352 [00:00<00:28, 12.26it/s]  3%|▎         | 10/352 [00:00<00:25, 13.21it/s]                                                {'loss': '1.106', 'grad_norm': '1.219', 'learning_rate': '7.714e-06', 'epoch': '0.2273'}
+  3%|▎         | 10/352 [00:00<00:25, 13.21it/s]  3%|▎         | 12/352 [00:01<00:24, 14.06it/s]  4%|▍         | 14/352 [00:01<00:23, 14.50it/s]  5%|▍         | 16/352 [00:01<00:22, 15.12it/s]  5%|▌         | 18/352 [00:01<00:21, 15.50it/s]  6%|▌         | 20/352 [00:01<00:20, 15.84it/s]                                                {'loss': '1.11', 'grad_norm': '3.486', 'learning_rate': '1.629e-05', 'epoch': '0.4545'}
+  6%|▌         | 20/352 [00:01<00:20, 15.84it/s]  6%|▋         | 22/352 [00:01<00:20, 16.05it/s]  7%|▋         | 24/352 [00:01<00:20, 16.22it/s]  7%|▋         | 26/352 [00:01<00:20, 16.03it/s]  8%|▊         | 28/352 [00:02<00:20, 16.04it/s]  9%|▊         | 30/352 [00:02<00:20, 15.84it/s]                                                {'loss': '1.111', 'grad_norm': '1.499', 'learning_rate': '2.486e-05', 'epoch': '0.6818'}
+  9%|▊         | 30/352 [00:02<00:20, 15.84it/s]  9%|▉         | 32/352 [00:02<00:20, 15.73it/s] 10%|▉         | 34/352 [00:02<00:19, 15.95it/s] 10%|█         | 36/352 [00:02<00:19, 16.13it/s] 11%|█         | 38/352 [00:02<00:19, 15.91it/s] 11%|█▏        | 40/352 [00:02<00:19, 16.06it/s]                                                {'loss': '1.107', 'grad_norm': '3.491', 'learning_rate': '2.962e-05', 'epoch': '0.9091'}
+ 11%|█▏        | 40/352 [00:02<00:19, 16.06it/s] 12%|█▏        | 42/352 [00:02<00:19, 15.87it/s] 12%|█▎        | 44/352 [00:03<00:18, 16.43it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                
+                                     [A{'eval_loss': '1.09', 'eval_accuracy': '0.3333', 'eval_precision_weighted': '0.1111', 'eval_recall_weighted': '0.3333', 'eval_f1_weighted': '0.1667', 'eval_f1_macro': '0.1667', 'eval_runtime': '0.146', 'eval_samples_per_second': '1192', 'eval_steps_per_second': '41.1', 'epoch': '1'}
+ 12%|█▎        | 44/352 [00:03<00:18, 16.43it/s]
+100%|██████████| 6/6 [00:00<00:00, 58.49it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.42s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]
+ 13%|█▎        | 46/352 [00:07<03:54,  1.30it/s] 14%|█▎        | 48/352 [00:07<02:48,  1.80it/s] 14%|█▍        | 50/352 [00:08<02:03,  2.45it/s]                                                {'loss': '1.076', 'grad_norm': '2.489', 'learning_rate': '2.868e-05', 'epoch': '1.136'}
+ 14%|█▍        | 50/352 [00:08<02:03,  2.45it/s] 15%|█▍        | 52/352 [00:08<01:31,  3.28it/s] 15%|█▌        | 54/352 [00:08<01:08,  4.32it/s] 16%|█▌        | 56/352 [00:08<00:53,  5.54it/s] 16%|█▋        | 58/352 [00:08<00:42,  6.90it/s] 17%|█▋        | 60/352 [00:08<00:35,  8.26it/s]                                                {'loss': '1.007', 'grad_norm': '1.796', 'learning_rate': '2.773e-05', 'epoch': '1.364'}
+ 17%|█▋        | 60/352 [00:08<00:35,  8.26it/s] 18%|█▊        | 62/352 [00:08<00:29,  9.68it/s] 18%|█▊        | 64/352 [00:08<00:26, 11.07it/s] 19%|█▉        | 66/352 [00:09<00:23, 12.29it/s] 19%|█▉        | 68/352 [00:09<00:21, 13.29it/s] 20%|█▉        | 70/352 [00:09<00:20, 13.94it/s]                                                {'loss': '0.7256', 'grad_norm': '6.162', 'learning_rate': '2.678e-05', 'epoch': '1.591'}
+ 20%|█▉        | 70/352 [00:09<00:20, 13.94it/s] 20%|██        | 72/352 [00:09<00:19, 14.65it/s] 21%|██        | 74/352 [00:09<00:18, 15.14it/s] 22%|██▏       | 76/352 [00:09<00:17, 15.53it/s] 22%|██▏       | 78/352 [00:09<00:17, 15.58it/s] 23%|██▎       | 80/352 [00:09<00:17, 15.49it/s]                                                {'loss': '0.3616', 'grad_norm': '3.236', 'learning_rate': '2.584e-05', 'epoch': '1.818'}
+ 23%|██▎       | 80/352 [00:10<00:17, 15.49it/s] 23%|██▎       | 82/352 [00:10<00:17, 15.83it/s] 24%|██▍       | 84/352 [00:10<00:16, 15.77it/s] 24%|██▍       | 86/352 [00:10<00:16, 15.93it/s] 25%|██▌       | 88/352 [00:10<00:16, 16.44it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                
+                                     [A{'eval_loss': '0.2757', 'eval_accuracy': '0.9195', 'eval_precision_weighted': '0.919', 'eval_recall_weighted': '0.9195', 'eval_f1_weighted': '0.9192', 'eval_f1_macro': '0.9192', 'eval_runtime': '0.1514', 'eval_samples_per_second': '1149', 'eval_steps_per_second': '39.62', 'epoch': '2'}
+ 25%|██▌       | 88/352 [00:10<00:16, 16.44it/s]
+100%|██████████| 6/6 [00:00<00:00, 55.21it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]
+ 26%|██▌       | 90/352 [00:15<03:20,  1.30it/s]                                                {'loss': '0.2186', 'grad_norm': '4.417', 'learning_rate': '2.489e-05', 'epoch': '2.045'}
+ 26%|██▌       | 90/352 [00:15<03:20,  1.30it/s] 26%|██▌       | 92/352 [00:15<02:24,  1.80it/s] 27%|██▋       | 94/352 [00:15<01:44,  2.46it/s] 27%|██▋       | 96/352 [00:15<01:17,  3.30it/s] 28%|██▊       | 98/352 [00:15<00:58,  4.34it/s] 28%|██▊       | 100/352 [00:15<00:45,  5.51it/s]                                                 {'loss': '0.1639', 'grad_norm': '2.441', 'learning_rate': '2.394e-05', 'epoch': '2.273'}
+ 28%|██▊       | 100/352 [00:15<00:45,  5.51it/s] 29%|██▉       | 102/352 [00:16<00:36,  6.80it/s] 30%|██▉       | 104/352 [00:16<00:30,  8.24it/s] 30%|███       | 106/352 [00:16<00:25,  9.67it/s] 31%|███       | 108/352 [00:16<00:22, 11.04it/s] 31%|███▏      | 110/352 [00:16<00:19, 12.31it/s]                                                 {'loss': '0.2044', 'grad_norm': '8.969', 'learning_rate': '2.3e-05', 'epoch': '2.5'}
+ 31%|███▏      | 110/352 [00:16<00:19, 12.31it/s] 32%|███▏      | 112/352 [00:16<00:18, 13.29it/s] 32%|███▏      | 114/352 [00:16<00:16, 14.09it/s] 33%|███▎      | 116/352 [00:16<00:15, 14.79it/s] 34%|███▎      | 118/352 [00:17<00:15, 14.94it/s] 34%|███▍      | 120/352 [00:17<00:15, 15.39it/s]                                                 {'loss': '0.1722', 'grad_norm': '12.49', 'learning_rate': '2.205e-05', 'epoch': '2.727'}
+ 34%|███▍      | 120/352 [00:17<00:15, 15.39it/s] 35%|███▍      | 122/352 [00:17<00:14, 15.62it/s] 35%|███▌      | 124/352 [00:17<00:14, 16.06it/s] 36%|███▌      | 126/352 [00:17<00:13, 16.34it/s] 36%|███▋      | 128/352 [00:17<00:13, 16.38it/s] 37%|███▋      | 130/352 [00:17<00:13, 16.43it/s]                                                 {'loss': '0.1461', 'grad_norm': '1.109', 'learning_rate': '2.11e-05', 'epoch': '2.955'}
+ 37%|███▋      | 130/352 [00:17<00:13, 16.43it/s] 38%|███▊      | 132/352 [00:17<00:13, 16.47it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                 
+                                     [A{'eval_loss': '0.2638', 'eval_accuracy': '0.9253', 'eval_precision_weighted': '0.9258', 'eval_recall_weighted': '0.9253', 'eval_f1_weighted': '0.9247', 'eval_f1_macro': '0.9247', 'eval_runtime': '0.1529', 'eval_samples_per_second': '1138', 'eval_steps_per_second': '39.23', 'epoch': '3'}
+ 38%|███▊      | 132/352 [00:18<00:13, 16.47it/s]
+100%|██████████| 6/6 [00:00<00:00, 54.43it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.30s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.30s/it]
+ 38%|███▊      | 134/352 [00:23<03:02,  1.20it/s] 39%|███▊      | 136/352 [00:23<02:10,  1.65it/s] 39%|███▉      | 138/352 [00:23<01:34,  2.26it/s] 40%|███▉      | 140/352 [00:23<01:09,  3.05it/s]                                                 {'loss': '0.08151', 'grad_norm': '4.172', 'learning_rate': '2.016e-05', 'epoch': '3.182'}
+ 40%|███▉      | 140/352 [00:23<01:09,  3.05it/s] 40%|████      | 142/352 [00:23<00:52,  4.03it/s] 41%|████      | 144/352 [00:23<00:39,  5.21it/s] 41%|████▏     | 146/352 [00:23<00:31,  6.57it/s] 42%|████▏     | 148/352 [00:24<00:25,  7.94it/s] 43%|████▎     | 150/352 [00:24<00:21,  9.40it/s]                                                 {'loss': '0.08251', 'grad_norm': '10.55', 'learning_rate': '1.921e-05', 'epoch': '3.409'}
+ 43%|████▎     | 150/352 [00:24<00:21,  9.40it/s] 43%|████▎     | 152/352 [00:24<00:18, 10.63it/s] 44%|████▍     | 154/352 [00:24<00:16, 11.90it/s] 44%|████▍     | 156/352 [00:24<00:15, 12.97it/s] 45%|████▍     | 158/352 [00:24<00:14, 13.61it/s] 45%|████▌     | 160/352 [00:24<00:13, 14.29it/s]                                                 {'loss': '0.04039', 'grad_norm': '0.3381', 'learning_rate': '1.826e-05', 'epoch': '3.636'}
+ 45%|████▌     | 160/352 [00:24<00:13, 14.29it/s] 46%|████▌     | 162/352 [00:24<00:12, 14.92it/s] 47%|████▋     | 164/352 [00:25<00:12, 15.29it/s] 47%|████▋     | 166/352 [00:25<00:11, 15.78it/s] 48%|████▊     | 168/352 [00:25<00:11, 16.03it/s] 48%|████▊     | 170/352 [00:25<00:11, 16.18it/s]                                                 {'loss': '0.08348', 'grad_norm': '8.403', 'learning_rate': '1.732e-05', 'epoch': '3.864'}
+ 48%|████▊     | 170/352 [00:25<00:11, 16.18it/s] 49%|████▉     | 172/352 [00:25<00:11, 16.05it/s] 49%|████▉     | 174/352 [00:25<00:10, 16.19it/s] 50%|█████     | 176/352 [00:25<00:10, 16.45it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                 
+                                     [A{'eval_loss': '0.3034', 'eval_accuracy': '0.931', 'eval_precision_weighted': '0.9312', 'eval_recall_weighted': '0.931', 'eval_f1_weighted': '0.9305', 'eval_f1_macro': '0.9305', 'eval_runtime': '0.1545', 'eval_samples_per_second': '1126', 'eval_steps_per_second': '38.82', 'epoch': '4'}
+ 50%|█████     | 176/352 [00:25<00:10, 16.45it/s]
+100%|██████████| 6/6 [00:00<00:00, 53.70it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.40s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.40s/it]
+ 51%|█████     | 178/352 [00:31<02:28,  1.17it/s] 51%|█████     | 180/352 [00:31<01:46,  1.62it/s]                                                 {'loss': '0.02762', 'grad_norm': '9.832', 'learning_rate': '1.637e-05', 'epoch': '4.091'}
+ 51%|█████     | 180/352 [00:31<01:46,  1.62it/s] 52%|█████▏    | 182/352 [00:31<01:16,  2.22it/s] 52%|█████▏    | 184/352 [00:31<00:56,  3.00it/s] 53%|█████▎    | 186/352 [00:31<00:42,  3.95it/s] 53%|█████▎    | 188/352 [00:31<00:32,  5.09it/s] 54%|█████▍    | 190/352 [00:31<00:25,  6.41it/s]                                                 {'loss': '0.01167', 'grad_norm': '2.106', 'learning_rate': '1.543e-05', 'epoch': '4.318'}
+ 54%|█████▍    | 190/352 [00:31<00:25,  6.41it/s] 55%|█████▍    | 192/352 [00:32<00:20,  7.86it/s] 55%|█████▌    | 194/352 [00:32<00:16,  9.29it/s] 56%|█████▌    | 196/352 [00:32<00:14, 10.60it/s] 56%|█████▋    | 198/352 [00:32<00:13, 11.84it/s] 57%|█████▋    | 200/352 [00:32<00:11, 12.93it/s]                                                 {'loss': '0.04562', 'grad_norm': '0.1706', 'learning_rate': '1.448e-05', 'epoch': '4.545'}
+ 57%|█████▋    | 200/352 [00:32<00:11, 12.93it/s] 57%|█████▋    | 202/352 [00:32<00:10, 13.82it/s] 58%|█████▊    | 204/352 [00:32<00:10, 14.54it/s] 59%|█████▊    | 206/352 [00:32<00:09, 15.19it/s] 59%|█████▉    | 208/352 [00:33<00:09, 15.56it/s] 60%|█████▉    | 210/352 [00:33<00:09, 15.41it/s]                                                 {'loss': '0.09374', 'grad_norm': '6.491', 'learning_rate': '1.353e-05', 'epoch': '4.773'}
+ 60%|█████▉    | 210/352 [00:33<00:09, 15.41it/s] 60%|██████    | 212/352 [00:33<00:08, 15.80it/s] 61%|██████    | 214/352 [00:33<00:08, 16.07it/s] 61%|██████▏   | 216/352 [00:33<00:08, 16.17it/s] 62%|██████▏   | 218/352 [00:33<00:08, 16.17it/s] 62%|██████▎   | 220/352 [00:33<00:07, 16.53it/s]                                                 {'loss': '0.02097', 'grad_norm': '0.0746', 'learning_rate': '1.259e-05', 'epoch': '5'}
+ 62%|██████▎   | 220/352 [00:33<00:07, 16.53it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                 
+                                     [A{'eval_loss': '0.3184', 'eval_accuracy': '0.9253', 'eval_precision_weighted': '0.9252', 'eval_recall_weighted': '0.9253', 'eval_f1_weighted': '0.9249', 'eval_f1_macro': '0.9249', 'eval_runtime': '0.1308', 'eval_samples_per_second': '1331', 'eval_steps_per_second': '45.89', 'epoch': '5'}
+ 62%|██████▎   | 220/352 [00:33<00:07, 16.53it/s]
+100%|██████████| 6/6 [00:00<00:00, 53.62it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.39s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.39s/it]
+ 63%|██████▎   | 222/352 [00:39<01:50,  1.18it/s] 64%|██████▎   | 224/352 [00:39<01:18,  1.63it/s] 64%|██████▍   | 226/352 [00:39<00:56,  2.24it/s] 65%|██████▍   | 228/352 [00:39<00:40,  3.02it/s] 65%|██████▌   | 230/352 [00:39<00:30,  4.01it/s]                                                 {'loss': '0.003155', 'grad_norm': '0.2681', 'learning_rate': '1.164e-05', 'epoch': '5.227'}
+ 65%|██████▌   | 230/352 [00:39<00:30,  4.01it/s] 66%|██████▌   | 232/352 [00:39<00:23,  5.19it/s] 66%|██████▋   | 234/352 [00:39<00:18,  6.54it/s] 67%|██████▋   | 236/352 [00:39<00:14,  7.96it/s] 68%|██████▊   | 238/352 [00:40<00:12,  9.47it/s] 68%|██████▊   | 240/352 [00:40<00:10, 10.81it/s]                                                 {'loss': '0.03355', 'grad_norm': '0.4521', 'learning_rate': '1.069e-05', 'epoch': '5.455'}
+ 68%|██████▊   | 240/352 [00:40<00:10, 10.81it/s] 69%|██████▉   | 242/352 [00:40<00:09, 11.88it/s] 69%|██████▉   | 244/352 [00:40<00:08, 12.87it/s] 70%|██████▉   | 246/352 [00:40<00:07, 13.58it/s] 70%|███████   | 248/352 [00:40<00:07, 14.04it/s] 71%|███████   | 250/352 [00:40<00:07, 14.37it/s]                                                 {'loss': '0.02969', 'grad_norm': '5.577', 'learning_rate': '9.748e-06', 'epoch': '5.682'}
+ 71%|███████   | 250/352 [00:40<00:07, 14.37it/s] 72%|███████▏  | 252/352 [00:40<00:06, 14.92it/s] 72%|███████▏  | 254/352 [00:41<00:06, 15.13it/s] 73%|███████▎  | 256/352 [00:41<00:06, 15.47it/s] 73%|███████▎  | 258/352 [00:41<00:05, 15.71it/s] 74%|███████▍  | 260/352 [00:41<00:05, 15.94it/s]                                                 {'loss': '0.004705', 'grad_norm': '0.04288', 'learning_rate': '8.801e-06', 'epoch': '5.909'}
+ 74%|███████▍  | 260/352 [00:41<00:05, 15.94it/s] 74%|███████▍  | 262/352 [00:41<00:05, 16.15it/s] 75%|███████▌  | 264/352 [00:41<00:05, 16.47it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                 
+                                     [A{'eval_loss': '0.3177', 'eval_accuracy': '0.931', 'eval_precision_weighted': '0.9306', 'eval_recall_weighted': '0.931', 'eval_f1_weighted': '0.9308', 'eval_f1_macro': '0.9308', 'eval_runtime': '0.1539', 'eval_samples_per_second': '1130', 'eval_steps_per_second': '38.98', 'epoch': '6'}
+ 75%|███████▌  | 264/352 [00:41<00:05, 16.47it/s]
+100%|██████████| 6/6 [00:00<00:00, 54.10it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.31s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.31s/it]
+ 76%|███████▌  | 266/352 [00:46<01:11,  1.20it/s] 76%|███████▌  | 268/352 [00:47<00:50,  1.66it/s] 77%|███████▋  | 270/352 [00:47<00:36,  2.28it/s]                                                 {'loss': '0.003541', 'grad_norm': '0.1571', 'learning_rate': '7.855e-06', 'epoch': '6.136'}
+ 77%|███████▋  | 270/352 [00:47<00:36,  2.28it/s] 77%|███████▋  | 272/352 [00:47<00:26,  3.07it/s] 78%|███████▊  | 274/352 [00:47<00:19,  4.06it/s] 78%|███████▊  | 276/352 [00:47<00:14,  5.25it/s] 79%|███████▉  | 278/352 [00:47<00:11,  6.55it/s] 80%|███████▉  | 280/352 [00:47<00:08,  8.00it/s]                                                 {'loss': '0.009679', 'grad_norm': '0.04583', 'learning_rate': '6.909e-06', 'epoch': '6.364'}
+ 80%|███████▉  | 280/352 [00:47<00:08,  8.00it/s] 80%|████████  | 282/352 [00:47<00:07,  9.49it/s] 81%|████████  | 284/352 [00:48<00:06, 10.87it/s] 81%|████████▏ | 286/352 [00:48<00:05, 12.04it/s] 82%|████████▏ | 288/352 [00:48<00:04, 12.98it/s] 82%|████████▏ | 290/352 [00:48<00:04, 13.63it/s]                                                 {'loss': '0.03204', 'grad_norm': '0.04049', 'learning_rate': '5.962e-06', 'epoch': '6.591'}
+ 82%|████████▏ | 290/352 [00:48<00:04, 13.63it/s] 83%|████████▎ | 292/352 [00:48<00:04, 14.13it/s] 84%|████████▎ | 294/352 [00:48<00:04, 14.45it/s] 84%|████████▍ | 296/352 [00:48<00:03, 15.01it/s] 85%|████████▍ | 298/352 [00:48<00:03, 15.44it/s] 85%|████████▌ | 300/352 [00:49<00:03, 15.67it/s]                                                 {'loss': '0.04328', 'grad_norm': '5.323', 'learning_rate': '5.016e-06', 'epoch': '6.818'}
+ 85%|████████▌ | 300/352 [00:49<00:03, 15.67it/s] 86%|████████▌ | 302/352 [00:49<00:03, 15.98it/s] 86%|████████▋ | 304/352 [00:49<00:02, 16.17it/s] 87%|████████▋ | 306/352 [00:49<00:02, 15.97it/s] 88%|████████▊ | 308/352 [00:49<00:02, 16.11it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                 
+                                     [A{'eval_loss': '0.3271', 'eval_accuracy': '0.9368', 'eval_precision_weighted': '0.9369', 'eval_recall_weighted': '0.9368', 'eval_f1_weighted': '0.9368', 'eval_f1_macro': '0.9368', 'eval_runtime': '0.1498', 'eval_samples_per_second': '1161', 'eval_steps_per_second': '40.05', 'epoch': '7'}
+ 88%|████████▊ | 308/352 [00:49<00:02, 16.11it/s]
+100%|██████████| 6/6 [00:00<00:00, 56.43it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.38s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.38s/it]
+ 88%|████████▊ | 310/352 [00:54<00:35,  1.17it/s]                                                 {'loss': '0.01793', 'grad_norm': '6.867', 'learning_rate': '4.069e-06', 'epoch': '7.045'}
+ 88%|████████▊ | 310/352 [00:54<00:35,  1.17it/s] 89%|████████▊ | 312/352 [00:55<00:24,  1.62it/s] 89%|████████▉ | 314/352 [00:55<00:17,  2.23it/s] 90%|████████▉ | 316/352 [00:55<00:11,  3.01it/s] 90%|█████████ | 318/352 [00:55<00:08,  3.98it/s] 91%|█████████ | 320/352 [00:55<00:06,  5.16it/s]                                                 {'loss': '0.0229', 'grad_norm': '0.03578', 'learning_rate': '3.123e-06', 'epoch': '7.273'}
+ 91%|█████████ | 320/352 [00:55<00:06,  5.16it/s] 91%|█████████▏| 322/352 [00:55<00:04,  6.50it/s] 92%|█████████▏| 324/352 [00:55<00:03,  7.84it/s] 93%|█████████▎| 326/352 [00:55<00:02,  9.23it/s] 93%|█████████▎| 328/352 [00:56<00:02, 10.60it/s] 94%|█████████▍| 330/352 [00:56<00:01, 11.78it/s]                                                 {'loss': '0.004542', 'grad_norm': '0.6628', 'learning_rate': '2.177e-06', 'epoch': '7.5'}
+ 94%|█████████▍| 330/352 [00:56<00:01, 11.78it/s] 94%|█████████▍| 332/352 [00:56<00:01, 12.73it/s] 95%|█████████▍| 334/352 [00:56<00:01, 13.57it/s] 95%|█████████▌| 336/352 [00:56<00:01, 14.13it/s] 96%|█████████▌| 338/352 [00:56<00:00, 14.76it/s] 97%|█████████▋| 340/352 [00:56<00:00, 14.87it/s]                                                 {'loss': '0.001948', 'grad_norm': '0.04726', 'learning_rate': '1.23e-06', 'epoch': '7.727'}
+ 97%|█████████▋| 340/352 [00:56<00:00, 14.87it/s] 97%|█████████▋| 342/352 [00:56<00:00, 15.30it/s] 98%|█████████▊| 344/352 [00:57<00:00, 15.60it/s] 98%|█████████▊| 346/352 [00:57<00:00, 15.82it/s] 99%|█████████▉| 348/352 [00:57<00:00, 16.15it/s] 99%|█████████▉| 350/352 [00:57<00:00, 16.26it/s]                                                 {'loss': '0.003318', 'grad_norm': '0.06479', 'learning_rate': '2.839e-07', 'epoch': '7.955'}
+ 99%|█████████▉| 350/352 [00:57<00:00, 16.26it/s]100%|██████████| 352/352 [00:57<00:00, 16.69it/s]
+  0%|          | 0/6 [00:00<?, ?it/s][A                                                 
+                                     [A{'eval_loss': '0.334', 'eval_accuracy': '0.931', 'eval_precision_weighted': '0.9306', 'eval_recall_weighted': '0.931', 'eval_f1_weighted': '0.9308', 'eval_f1_macro': '0.9308', 'eval_runtime': '0.1513', 'eval_samples_per_second': '1150', 'eval_steps_per_second': '39.65', 'epoch': '8'}
+100%|██████████| 352/352 [00:57<00:00, 16.69it/s]
+100%|██████████| 6/6 [00:00<00:00, 55.39it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.36s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.36s/it]
+                                                 {'train_runtime': '62.8', 'train_samples_per_second': '88.67', 'train_steps_per_second': '5.605', 'train_loss': '0.2616', 'epoch': '8'}
+100%|██████████| 352/352 [01:02<00:00, 16.69it/s]100%|██████████| 352/352 [01:02<00:00,  5.59it/s]
+
+Training completed successfully!
+Total training steps: 352
+Final training loss: 0.2616
+  0%|          | 0/6 [00:00<?, ?it/s]100%|██████████| 6/6 [00:00<00:00, 56.17it/s]
+
+Validation Split Evaluation Metrics (Best Model):
+  - eval_loss: 0.3271
+  - eval_accuracy: 0.9368
+  - eval_precision_weighted: 0.9369
+  - eval_recall_weighted: 0.9368
+  - eval_f1_weighted: 0.9368
+  - eval_f1_macro: 0.9368
+  - eval_runtime: 0.1261
+  - eval_samples_per_second: 1380.0520
+  - eval_steps_per_second: 47.5880
+  - epoch: 8.0000
+
+Saving best fine-tuned model to: /home/rushikesh/NLP/results/native_odia_indicbertv2/final_model
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.35s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.35s/it]
+
+===========================================================================
+[6] EVALUATION ON UNCHANGED NATIVE ODIA TEST SET
+===========================================================================
+Loading Native Odia test file from: /home/rushikesh/NLP/fine_tune_with_native_odia_data/test/03_nli_groups_3_9_updated (2).jsonl
+Native Test Set Size: 264 examples
+Test Set Label Distribution:
+  - entailment: 88 (33.33%)
+  - contradiction: 88 (33.33%)
+  - neutral: 88 (33.33%)
+Map:   0%|          | 0/264 [00:00<?, ? examples/s]Map: 100%|██████████| 264/264 [00:00<00:00, 15077.15 examples/s]
+
+Running inference on unchanged Native Odia test set...
+  0%|          | 0/9 [00:00<?, ?it/s] 78%|███████▊  | 7/9 [00:00<00:00, 64.36it/s]100%|██████████| 9/9 [00:00<00:00, 58.41it/s]
+
+===========================================================================
+FINAL NATIVE ODIA TEST SET RESULTS
+===========================================================================
+Test Accuracy:         83.71%
+Macro F1 Score:        83.28%
+Weighted F1 Score:     83.28%
+Weighted Precision:    84.16%
+Weighted Recall:       83.71%
+
+Detailed Classification Report:
+               precision    recall  f1-score   support
+
+   entailment     0.8676    0.6705    0.7564        88
+      neutral     0.8000    0.9545    0.8705        88
+contradiction     0.8571    0.8864    0.8715        88
+
+     accuracy                         0.8371       264
+    macro avg     0.8416    0.8371    0.8328       264
+ weighted avg     0.8416    0.8371    0.8328       264
+
+Confusion Matrix (Rows: True, Columns: Predicted):
+                    Pred_entailment  Pred_neutral  Pred_contradiction
+True_entailment                  59            17                  12
+True_neutral                      3            84                   1
+True_contradiction                6             4                  78
+
+Predictions successfully saved to: /home/rushikesh/NLP/results/native_odia_indicbertv2/native_test_predictions.csv
+===========================================================================
